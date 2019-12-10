@@ -9,3 +9,12 @@ The repository will be divided into the following areas:
 * Data Analysis in R
 
 Each section will provide an appropriate description of the tools used and how to generate singularity images to execute the workflows using Nextflow. 
+
+### Alignment Based vs. Alignment Free RNA-Seq
+Transcriptome mapping using pseudoalignent is becoming the method of choice for gene/transcript quantification and differential expression analysis. The drawback is that you only focus on known transcripts. 
+* Kallisto
+
+However if you are interested in the discovery of new isoforms, genome mapping is useful. 
+* Hisat2 - StringTie
+
+In my experience researchers are interested in 'straight forward' mRNA quantification and subsequent differential gene expression analysis between cell conditions of interest. Personally, I have not used Hisat2 / Stringtie since MA5112 (sorry Pilib).  
