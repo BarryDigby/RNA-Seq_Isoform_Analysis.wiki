@@ -1,0 +1,3 @@
+Before receiving a FASTQ file from a researcher, you should have constructed a 'Reference' and 'Annotation' directory in your workspace. When conducting an analysis, you will have the choice of using GRCH38/hg38 or the GRCH37/hg19 reference genome. Whilst the differences between these reference genomes is beyond our scope, the take home message is GRCH38 refers to the ENSEMBL build, whilst hg19 is part of the UCSC build. If you choose to use the ENSEMBL build, you **must** therefore use ENSEMBL generated annotation files (GTF, GFF, cDNA etc) to avoid complications and inconsistencies. My preference is to use ENSEMBL references for downstream analysis in R using BiomaRt. 
+
+# Reference Genome
