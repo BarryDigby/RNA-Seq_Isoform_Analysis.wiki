@@ -11,10 +11,10 @@ The repository will be divided into the following areas:
 Each section will provide an appropriate description of the tools used and how to generate singularity images to execute the workflows using Nextflow. 
 
 ### Alignment Based vs. Alignment Free RNA-Seq
-Transcriptome mapping using pseudoalignment is becoming the method of choice for gene/transcript quantification and differential expression analysis. The drawback is that you only focus on known transcripts. 
-* Kallisto > TXimport > DESeq2
+Transcriptome mapping using **pseudoalignment** is becoming the method of choice for gene/transcript quantification and differential expression analysis. The drawback is that you only focus on known transcripts. 
+* Kallisto > TXImport > DESeq2
 
 Genome mapping (a.k.a Alignment Based methods) can perform the same task as Kallisto, however it is capable of discovering new isoforms.
-* Hisat2 - StringTie
+* Hisat2 - StringTie > TXImport > DESeq2
 
-In my experience researchers working on human data are interested in 'straight forward' mRNA quantification and subsequent differential gene expression analysis between cell conditions of interest. This task can be performed accurately and **extremely quickly** using Kallisto. Stringtie offers the advantage of generating a global, unified set of transcripts (isoforms) across multiple RNA-Seq samples, at the cost of speed and workflow complexity. 
+'Straight forward' mRNA quantification and subsequent differential gene expression analysis between cell conditions of interest can be performed accurately and **extremely quickly** using Kallisto. Stringtie offers the advantage of generating a global, unified set of transcripts (isoforms) across multiple RNA-Seq samples, at the cost of speed and workflow complexity. 
