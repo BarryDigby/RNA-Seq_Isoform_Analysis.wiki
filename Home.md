@@ -20,6 +20,8 @@ Genome mapping (a.k.a Alignment Based methods) can perform the same task as Kall
 'Straight forward' mRNA quantification and subsequent differential gene expression analysis between cell conditions of interest can be performed accurately and **extremely quickly** using Kallisto. Stringtie offers the advantage of generating a global, unified set of transcripts (isoforms) across multiple RNA-Seq samples, at the cost of speed and workflow complexity. 
 
 ***
-The contents of this tutorial are heavily based on:
+The contents of this tutorial are based on:
 
 Malachi Griffith*, Jason R. Walker, Nicholas C. Spies, Benjamin J. Ainscough, Obi L. Griffith*. 2015. Informatics for RNA-seq: A web resource for analysis on the cloud. PLoS Comp Biol. 11(8):e1004393.
+
+The novelty factor is implementing Singularity + Nextflow vs. Amazon Web Services. 
