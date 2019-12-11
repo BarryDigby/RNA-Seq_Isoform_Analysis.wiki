@@ -28,9 +28,9 @@ done < file_list.txt
 * **-Xmx4g** specifies 4GB of memory allocated to the task
 * **in1 \ -in2** are R1.fastq.gz and R2.fastq.gz, respectively. 
 * **out1 \ out2** follow the same logic as in1 and in2.
-* **literal** allows the user to specifically assign a string as the adapter sequence to cut. Note that when specifying "literal", the Kmer length must match its string length. 
+* **literal** allows the user to specifically assign a string as the adapter sequence to trim.
 * **ktrim** trim adapters from the right hand side of the reads (FastQC indicated adapters at 3' end)
-* **K** the size of the Kmer to use (must be at least the length of the adapters provided)
+* **K** the size of the Kmer to use (must be at least the length of the adapters provided, using ref or literal).
 * **qtrim** apply quality trimming to left, right, or both ends of the reads.
 * **trimq** the minimum quality score allowed in your output reads. 
 * **ref** whilst not listed in the code above, ref would take the place of "literal" in the commands. Use ref to point to the adapter FASTA file under 'resources'.
