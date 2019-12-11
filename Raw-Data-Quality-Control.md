@@ -8,7 +8,7 @@ Use MultiQC to concatenate the results. In reality you will be working with anyw
 
 Simply cd into the directory containing the .html files and run 
 ```bash 
-multiqc .
+~/.local/bin/multiqc .
 ```
 ### Inspect output 
 For RNA-Seq experiments, the main statistics you should worry about are:
