@@ -1,4 +1,7 @@
-Before receiving a FASTQ file from a researcher, you should have constructed a 'Reference' and 'Annotation' directory in your workspace. When conducting an analysis, you will have the choice of using GRCh38/hg38 or the GRCh37/hg19 reference genome. Whilst the differences between these reference genomes is beyond our scope, the take home message is GRCh38 refers to the ENSEMBL build, whilst hg19 is part of the UCSC build. If you choose to use the ENSEMBL build, you **must** therefore use ENSEMBL generated annotation files (GTF, GFF, cDNA etc) to avoid complications and inconsistencies. My preference is to use ENSEMBL references for downstream analysis in R using BiomaRt. 
+Before receiving a FASTQ file from a researcher, you should have constructed a 'Reference' and 'Annotation' directory in your workspace. When conducting an analysis, you will have the choice of using GRCh38/hg38 or the GRCh37/hg19 reference genome. Whilst the differences between these reference genomes is beyond our scope, the take home message is GRCh38 refers to the ENSEMBL build, whilst hg19 is part of the UCSC build.
+
+Per the STAR Aligner user manual:
+> One can use ENSEMBL FASTA files with ENSEMBL GTF files, and UCSC FASTA files with UCSC GTF files. However, since UCSC uses chr1, chr2, chr3.. naming convention and ENSEMBL uses 1, 2, 3 naming, ENSEMBL FASTA and UCSC GTF files should not be mixed together (and vice versa)
 
 # Reference Genome
 The ENSEMBL reference files can be found at:  ftp://ftp.ensembl.org/pub/release-86/fasta/homo_sapiens/dna/
