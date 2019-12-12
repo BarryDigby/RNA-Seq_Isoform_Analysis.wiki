@@ -1,8 +1,8 @@
 # My menu
-* [1. Home][home]
-* [2. Reference Files][ref]
-* [3. Quality Control][qc]
-* [4. Adapter Trimming][trim]
+* [**1. Home**][home]
+* [**2. Reference Files**][ref]
+* [**3. Quality Control**][qc]
+* [**4. Adapter Trimming**][trim]
 * [**5. Alignment**][align]
 
 [home]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki
