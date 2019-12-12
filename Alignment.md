@@ -25,7 +25,7 @@ while read x y; do
 done < file_list.txt
 ```
 
-Hisat2 requires you to provide 'Read Group' information for each sample. It is good practice to learn how to identify patterns in the fastq sample names, and exploit them using regex to save yourself the trouble of manually entering these fields. The concept of Read Group identifiers will come up again in Variant calling using GATK, so it is best to get comfortable with it now.
+Hisat2 requires you to provide 'Read Group' information for each sample. It is good practice to learn how to identify patterns in the fastq sample names, and exploit them using regex (like in the code above) to save yourself the trouble of manually entering these fields. The concept of Read Group identifiers will come up again in Variant calling using GATK, so it is best to get comfortable with it now.
 
 ### Read Group Example
 Take a sample from our analysis:
@@ -48,7 +48,3 @@ hcc1395_tumor_rep3_r2.fastq.gz
 Above is an example of why one would use LB. You can see that the same sample was split over 2 lanes (L001, L002) to achieve greater sequencing depth. 
 
 * PL = Platform used. Illumina.
-
-# Automating Read Group Headers
-Regex commands can be used to split the file names according to their delimiter ("-", "_"), and can be assigned to the read group ID variables easily: 
-
