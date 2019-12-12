@@ -1,4 +1,4 @@
-# My menu
+# Order of Analysis
 * [**1. Home**][home]
 * [**2. Reference Files**][ref]
 * [**3. Quality Control**][qc]
