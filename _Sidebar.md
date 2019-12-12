@@ -3,7 +3,7 @@
 * [2. Reference Files][ref]
 * [3. Quality Control][qc]
 * [4. Adapter Trimming][trim]
-* [5. Alignment][align]
+* [**5. Alignment**][align]
 
 [home]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki
 [ref]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files
