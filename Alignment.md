@@ -15,8 +15,9 @@ hcc1395_tumor_rep3_r1.fastq.gz
 hcc1395_tumor_rep3_r2.fastq.gz
 ```
 
-*Ignore R1 and R2 for Read Group identifiers, as they will be merged at this step in the analysis. 
-* Tumor/Normal can act as the Sample ID.
-* Normal_Rep1 , Tumour_Rep3 can act as the Read Group ID. This is a unique identifier for each sample. 
-* The full name 'hcc1395_normal_rep1' can serve as the Library. 
+* SM = Sample. The name of the sample sequenced in this read group. We can think of this in terms of cell conditions. In our case, it is simply tumor or normal. 
+
+*ID = Read group identifier. This tag identifies which read group each read belongs to, so each read group's ID must be unique. To uniquely identify each subset of reads in the samples, adding the 'rep' tag to tumor or normal will suffice. (e.g normal_rep1)
+
+*LB = DNA preparation library identifier. **not relevant for RNA-Seq**. MarkDuplicates uses the LB field to determine which read groups might contain molecular duplicates, in case the same DNA library was sequenced on multiple lanes.
 
