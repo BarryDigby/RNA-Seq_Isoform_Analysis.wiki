@@ -17,5 +17,6 @@ hcc1395_tumor_rep3_r2.fastq.gz
 
 *Ignore R1 and R2 for Read Group identifiers, as they will be merged at this step in the analysis. 
 * Tumor/Normal can act as the Sample ID.
-* Normal_Rep1 , Tumour_Rep3 can act as the Read Group ID. This is a means of 
+* Normal_Rep1 , Tumour_Rep3 can act as the Read Group ID. This is a unique identifier for each sample. 
+* The full name 'hcc1395_normal_rep1' can serve as the Library. 
 
