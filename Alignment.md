@@ -6,9 +6,8 @@ For the tutorial, we will perform read mapping, and pipe the output directly to 
 ```bash 
 #!/bin/bash
 
-mkdir -p ../BAMS
 hisat2="/home/barry/Desktop/RNA-Seq-tutorial/bin/hisat2-2.1.0/hisat2"
-samtools="/home/barry/Desktop/RNA-Seq-tutorial/bin/samtools-0.1.18/samtools"
+
 while read x y; do
 
         base1=$(basename $x .fastq.gz)
@@ -20,7 +19,7 @@ while read x y; do
         --rg SM:"${SM}" --rg LB:"${LB}" \
         --rg PL:ILLUMINA -x ../Ref/chr22.idx --dta \
         --rna-strandness RF \
-        -1 $x -2 $y | $samtools view -Sbh - | $samtools sort - ../BAMS/"${ID}"
+        -1 $x -2 $y | samtools view -Sbh - | samtools sort -o ../BAMS/"${ID}".bam -
 
 done < file_list.txt
 ```
