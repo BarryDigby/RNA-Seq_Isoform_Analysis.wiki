@@ -35,6 +35,9 @@ done < file_list.txt
 * **trimq** the minimum quality score allowed in your output reads. 
 * **ref** whilst not listed in the code above, ref would take the place of "literal" in the commands. Use ref to point to the adapter FASTA file under 'resources'.
 
+N.B It's best to do adapter-trimming first, then quality-trimming, because if you do quality-trimming first, sometimes adapters will be partially trimmed and become too short to be recognized as adapter sequence. When you run BBDuk with both quality-trimming and adapter-trimming in the same run, it will do adapter-trimming first, then quality-trimming.
+
+
 ***
 
 # Post Trimming Quality Control
