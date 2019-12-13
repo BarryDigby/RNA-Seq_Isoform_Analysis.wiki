@@ -43,7 +43,7 @@ $stringtie --merge -p 8 -G ../Annot/chr22.gtf -o transcripts_merged.gtf file_lis
 ```
 
 ***
-**Inspect transcripts_merged.gtf and chr22.gtf in IGV and observe slice isoforms**
+**Inspect transcripts_merged.gtf and chr22.gtf in IGV and observe splice isoforms**
 ***
 
 # 3. Annotate predicted transcriptome 
