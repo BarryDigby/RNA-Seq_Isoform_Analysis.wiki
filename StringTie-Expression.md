@@ -1,5 +1,5 @@
-# Strategy
-For this section, we will make use of the "merge" option in StringTie that sets it apart from Kallisto and other transcript quantification tools. The first step in this process is to use the mapped reads from the previous section and assemble them into transcripts. We will use the chr22.gtf file generated in [Reference & Annotation](https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files) to aid the assembly of transcripts. 
+# Transcript Assembly
+For this section, we will make use of the "merge" option in StringTie that sets it apart from Kallisto. The first step in this process is to use the mapped reads from the previous section and assemble them into transcripts. We will use the chr22.gtf file generated in [Reference & Annotation](https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files) to aid the assembly of transcripts. 
 
 ```bash 
 #!/bin/bash
@@ -14,7 +14,7 @@ for f in *.bam*; do
 
 done
 ```
-The Assembly directory now contains individual sample GTF files. We can merge the tumor and normal GTF files separately to generate a 'consensus' transcriptome for each condition. 
+The Assembly directory now contains individual sample GTF files.  
 
 ```bash 
 #!/bin/bash
