@@ -4,7 +4,7 @@
 * [**3. Quality Control**][qc]
 * [**4. Adapter Trimming**][trim]
 * [**5. Alignment**][align]
-* [**6. IGV Visualisation][igv]
+* [**6. IGV Visualisation**][igv]
 * [**7. StringTie Expression Quantification**][ST]
 
 [home]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki
