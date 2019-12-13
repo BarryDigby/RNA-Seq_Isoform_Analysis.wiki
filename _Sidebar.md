@@ -4,9 +4,11 @@
 * [**3. Quality Control**][qc]
 * [**4. Adapter Trimming**][trim]
 * [**5. Alignment**][align]
+* [**6. StringTie Expression Quantification**][ST]
 
 [home]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki
 [ref]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files
 [qc]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Raw-Data-Quality-Control
 [trim]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Adapter-Trimming
 [align]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Alignment
+[ST]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/StringTie-Expression
