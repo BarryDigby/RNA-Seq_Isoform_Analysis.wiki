@@ -1,6 +1,6 @@
 # Introduction
 _**Motivation for Analysis:**_ Analysis of RNA sequencing (RNA-Seq) data revealed that the vast majority of
-human genes express multiple mRNA isoforms, produced by alternative premRNA splicing and other mechanisms, and that most alternative isoforms vary in expression between human tissues. This tutorial aims to provide a method to detect alternative splicing in deep sequencing RNA-Seq reads. 
+human genes express multiple mRNA isoforms, produced by alternative pre-mRNA splicing and other mechanisms, and that most alternative isoforms vary in expression between human tissues. This tutorial aims to provide a method to detect, annotate and predict alternative splicing in deep sequencing reads.
 
 The repository will be divided into the following areas:
 * Reference Genomes + Annotations + Indexing
