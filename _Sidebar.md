@@ -7,7 +7,7 @@
 * [**6. StringTie Expression Quantification**][ST]
 
 [home]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki
-[ref]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files
+[ref]: https://github.com/BarryDigby/RNA-Seq_Isoform_Analysis/wiki/Reference,-Annotation-Files,-Indexing
 [qc]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Raw-Data-Quality-Control
 [trim]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Adapter-Trimming
 [align]: https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Alignment
