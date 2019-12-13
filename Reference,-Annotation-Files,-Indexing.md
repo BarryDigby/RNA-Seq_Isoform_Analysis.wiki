@@ -34,6 +34,16 @@ When running the HISAT2/StringTie/Ballgown pipeline, known gene/transcript annot
 * During the StringTie step, a .gtf file can be used to specify transcript models to guide the assembly process and limit expression estimates to predefined transcripts using the '-G' and '-e' options together. The '-e' option will give you one expression estimate for each of the transcripts in your .gtf file, giving you a 'microarray like' expression result.
 * During the StringTie step, if the '-G' option is specified without the '-e' option the .gtf file is used only to 'guide' the assembly of transcripts. Instead of assuming only the known transcript models are correct, the resulting expression estimates will correspond to both known and novel/predicted transcripts.
 
+# Indexing 
+To provide fast access to the reference genome, pipelines usually require the reference genome to be indexed. 
+First create a splice site file, then an exon file. Finally make the aligner FM index.
+
+```bash
+hisat2_extract_splice_sites.py ../Ref/chr22.gtf > chr22.ss
+hisat2_extract_exons.py ../Ref/chr22.gtf > chr22.exon
+hisat2-build -p 8 --ss chr22.ss --exon chr22.exon ../Ref/chr22.fa ../Ref/chr22.idx
+```
+
 ## Code to slice GTF by chromosome
 ```bash 
 head Homo_sapiens.GRCh38.86.gtf
