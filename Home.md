@@ -14,4 +14,4 @@ The repository will be divided into the following areas:
 Singularity containers and Nextflow scripts to execute the analysis will be provided under <code> (when put together!). 
 
 # Dataset
-This toy dataset is derived from the HCC1395 breast cancer cell line and from HCC1395BL matched lymphoblastoid lines. This analysis is therefore a tumour vs. normal cell line comparison. The reads are paired-end 151-mers generated on an Illumina HiSeq instrument. In order to save time, the test data has been pre-filtered for reads that appear to map to chromosome 22.
+This toy dataset is derived from the HCC1395 breast cancer cell line (TNM stage IIA, grade 3, primary ductal carcinoma) and from HCC1395BL matched lymphoblastoid lines (matched normal EBV transformed lymphoblast cell line). This analysis is therefore a tumour vs. normal cell line comparison. The reads are paired-end 151-mers generated on an Illumina HiSeq instrument. In order to save time, the test data has been pre-filtered for reads that appear to map to chromosome 22.
