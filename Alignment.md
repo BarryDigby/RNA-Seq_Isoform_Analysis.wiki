@@ -40,10 +40,10 @@ hcc1395_tumor_rep3_r2.fastq.gz
 
 * ID = Read group identifier. This tag identifies which read group each read belongs to, so each read group's ID must be unique. To uniquely identify each subset of reads in the samples, adding the 'rep' tag to tumor or normal will suffice. (e.g normal_rep1)
 
-* LB = DNA preparation library identifier. **not relevant for RNA-Seq**. MarkDuplicates uses the LB field to determine which read groups might contain molecular duplicates, in case the same DNA library was sequenced on multiple lanes.
+* LB = DNA preparation library identifier. Not relevant for RNA-Seq which does not require as much downstream processing by GATK/Picard or samtools for variant calling. MarkDuplicates uses the LB field to determine which read groups might contain molecular duplicates, in case the same DNA library was sequenced on multiple lanes.
 
 ![](https://github.com/BarryDigby/RNA_Seq_Tutorial/blob/master/images/LB_example.png)
 
-Above is an example of why one would use LB. You can see that the same sample was split over 2 lanes (L001, L002) to achieve greater sequencing depth. 
+Above is an example of reads sequenced on multiple lanes (L001, L002) to achieve greater sequencing depth. 
 
 * PL = Platform used. Illumina.
