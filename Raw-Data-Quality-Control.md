@@ -1,15 +1,48 @@
 # FastQC
+Run fastqc on all fastq samples in the directory, and then use MultiQC to concatenate the results into a .html file. MultiQC can recognise several other tools diagnostic reports (see here for more information: https://multiqc.info/). 
 
-Run fastqc on all fastq samples in the directory:
-```bash
-for f in *fastq.gz*; do fastqc -t 8 $f -o ../QC/raw/ ; done
-```
-Use MultiQC to concatenate the results. In reality you will be working with anywhere from 60 to several hundred FASTQ files. MultiQC offers a way to concatenate the results of FastQC .html files. MultiQC can recognise several other tools diagnostic reports and concatenate them into a single .html file (see here for more information: https://multiqc.info/). 
+The script to run FastQC and MultiQC on the raw reads is available in the **<> code** section of this repository as ```Raw_read_QC.nf```. 
 
-Simply cd into the directory containing the .html files and run 
-```bash 
-~/.local/bin/multiqc .
+```nextflow
+#!/usr/bin/env nextflow
+
+params.reads = "/data/MA5112/Practicals/RNA-Seq/Stringtie_Practical/Data/*{1,2}.fastq.gz"
+Channel
+        .fromFilePairs( params.reads )
+        .set { read_files_fastqc }
+
+process fastqc {
+        publishDir "fastqc/Pre-Trim/", mode: 'copy'
+
+        input:
+        set val(name), file(reads) from read_files_fastqc
+
+        output:
+        file "*_fastqc.{zip,html}" into fastqc_results
+
+        script:
+        """
+        fastqc -q $reads
+        """
+}
+
+process multiqc {
+        publishDir "fastqc/Pre-Trim/", mode: 'copy'
+
+        input:
+        file ('*') from fastqc_results.collect().ifEmpty([])
+
+        output:
+        file "multiqc_report.html" into multiqc_report
+        file "multiqc_data"
+
+        script:
+        """
+        multiqc .
+        """
+}
 ```
+
 ### Inspect output 
 For RNA-Seq experiments, the main statistics you should worry about are:
 * Adapter Contamination
