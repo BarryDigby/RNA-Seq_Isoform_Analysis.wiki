@@ -8,8 +8,8 @@ The ENSEMBL reference files can be found at:  ftp://ftp.ensembl.org/pub/release-
 Make a directory for the reference genome files: 
 
 ```bash
-mkdir Ref
-cd Ref/
+mkdir Reference
+cd Reference/
 wget ftp://ftp.ensembl.org/pub/release-86/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.22.fa.gz
 gunzip Homo_sapiens.GRCh38.dna.chromosome.22.fa.gz
 ```
@@ -21,8 +21,8 @@ _note: In ENSEMBL genome builds, 'rm' & 'sm' refers to hard masked repeat sequen
 As we are using GRCh38, we will be using ENSEMBL for GTF files. For more information on GTF/GFF files, refer to the ENSEMBL website here: https://www.ensembl.org/info/website/upload/gff.html. 
 
 ```bash 
-mkdir Annot
-cd Annot/
+mkdir Annotation
+cd Annotation/
 wget ftp://ftp.ensembl.org/pub/release-86/gtf/homo_sapiens/Homo_sapiens.GRCh38.86.gtf.gz
 gunzip Homo_sapiens.GRCh38.86.gtf.gz
 ```
@@ -39,9 +39,9 @@ To provide fast access to the reference genome, pipelines usually require the re
 First create a splice site file, then an exon file. Finally make the aligner FM index.
 
 ```bash
-hisat2_extract_splice_sites.py ../Ref/chr22.gtf > chr22.ss
-hisat2_extract_exons.py ../Ref/chr22.gtf > chr22.exon
-hisat2-build -p 8 --ss chr22.ss --exon chr22.exon ../Ref/chr22.fa ../Ref/chr22.idx
+hisat2_extract_splice_sites.py ../Reference/chr22.gtf > chr22.ss
+hisat2_extract_exons.py ../Reference/chr22.gtf > chr22.exon
+hisat2-build -p 8 --ss chr22.ss --exon chr22.exon ../Reference/chr22.fa ../Reference/chr22.idx
 ```
 
 ## Code to slice GTF by chromosome
