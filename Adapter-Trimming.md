@@ -8,21 +8,72 @@ Previously we observed that there is 'Illumina Universal Adapter' contamination 
 Where you can inspect the adapters it will trim, and can add your own sequences to this adapter file if you wish. For a full description of the BBDuk usage, go to the manual page here: https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/. 
 
 For out analysis, providing an abbreviated version of the Illumina Universal Adapter will suffice:
-```bash
-while read x y; do
+```nextflow
+#!/usr/bin/env nextflow
 
-        base1=$(basename $x .fastq.gz)
-        base2=$(basename $y .fastq.gz)
+params.reads = "/data/MA5112/Practicals/RNA-Seq/Stringtie_Practical/Data/*r{1,2}.fastq.gz"
+Channel
+        .fromFilePairs( params.reads )
+        .set { input_fq }
 
-        /home/barry/Desktop/RNA-Seq-tutorial/bin/bbmap/bbduk.sh \
-        -Xmx4g in1=$x in2=$y \
-        out1=../Trimmed_Reads/"${base1}".fastq.gz \
-        out2=../Trimmed_Reads/"${base2}".fastq.gz \
+process bbduk {
+        publishDir "trimmed_reads/", mode: 'copy'
+
+        input:
+        set val(key), file(reads) from input_fq
+
+        output:
+        file "*trimmed.fastq.gz" into fastqc_input
+        file "*.stats.txt"
+
+        script:
+        """
+        bbduk \
+        -Xmx4g \
+        in1=${reads[0]} \
+        in2=${reads[1]} \
+        out1=${key}_r1.trimmed.fastq.gz \
+        out2=${key}_r2.trimmed.fastq.gz \
         literal=AGATCGGAAGAG \
-        ktrim=r k=12 \
-        qtrim=rl trimq=20
+        minlen=30 \
+        ktrim=r \
+        k=12 \
+        qtrim=rl \
+        trimq=20 \
+        stats=${key}.stats.txt
+        """
+}
 
-done < file_list.txt
+process fastqc {
+        publishDir "fastqc/Post-Trim/", mode: 'copy'
+
+        input:
+        set val(pair_id), file(trimmed_reads) from fastqc_input
+
+        output:
+        file "*.{zip,html}" into fastqc_output
+
+        script:
+        """
+        fastqc -t 8 -q ${trimmed_reads}
+        """
+}
+
+process multiqc {
+        publishDir "fastqc/Post-Trim/", mode:'copy'
+
+        input:
+        file("*") from fastqc_output.collect().ifEmpty([])
+
+        output:
+        file "multiqc_report.html" into multiqc_report
+        file "multiqc_data"
+
+        script:
+        """
+        multiqc .
+        """
+}
 ```
 
 * **-Xmx4g** specifies 4GB of memory allocated to the task
@@ -36,9 +87,4 @@ done < file_list.txt
 * **ref** whilst not listed in the code above, ref would take the place of "literal" in the commands. Use ref to point to the adapter FASTA file under 'resources'.
 
 N.B It's best to do adapter-trimming first, then quality-trimming, because if you do quality-trimming first, sometimes adapters will be partially trimmed and become too short to be recognized as adapter sequence. When you run BBDuk with both quality-trimming and adapter-trimming in the same run, it will do adapter-trimming first, then quality-trimming.
-
-
-***
-
-# Post Trimming Quality Control
-Generate the same plots using FastQC and MultiQC. Save the outputs to /QC/trimmed/ and inspect the output, paying attention to Adapter Content, Sequence Length Distribution and per Sequence quality scores. 
+ 
