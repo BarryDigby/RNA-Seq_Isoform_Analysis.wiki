@@ -58,14 +58,17 @@ hcc1395_tumor_rep3_r1.fastq.gz
 hcc1395_tumor_rep3_r2.fastq.gz
 ```
 
-* SM = Sample. The name of the sample sequenced in this read group. We can think of this in terms of cell conditions. In our case, it is simply tumor or normal. 
+* SM = Sample. The name of the sample sequenced in this read group. We can think of this in terms of cell conditions. In our case, it is ```tumor``` or ```normal```. 
 
-* ID = Read group identifier. This tag identifies which read group each read belongs to, so each read group's ID must be unique. To uniquely identify each subset of reads in the samples, adding the 'rep' tag to tumor or normal will suffice. (e.g normal_rep1)
+* ID = IDentifier. A unique identifier for the Read Group. The ID must be unique for each bam file, so we can use ```normal_rep1``` for example. 
 
-* LB = DNA preparation library identifier. Not relevant for RNA-Seq which does not require as much downstream processing by GATK/Picard or samtools for variant calling. MarkDuplicates uses the LB field to determine which read groups might contain molecular duplicates, in case the same DNA library was sequenced on multiple lanes.
+* LB = DNA preparation library identifier. Not relevant for RNA-Seq. In GATK, MarkDuplicates will use this information to determine which samples were derived from the same library, but split over multiple lanes to achieve greater sequencing depth. See the image below for an example of samples split over lanes (L001, L002).
+We will use the full sample name for this tutorial. 
 
 ![](https://github.com/BarryDigby/RNA_Seq_Tutorial/blob/master/images/LB_example.png)
 
-Above is an example of reads sequenced on multiple lanes (L001, L002) to achieve greater sequencing depth. 
+ 
+* PU = Platform Unit. Unique identifier for the sequencer unit used to perform the sequencing. This can be retrieved from the fastq header, e.g: ```@HWUSI-EAS100R:6:73:941:1973#0/1``` 
+HWUSI-EAS100R is the unique instrument name. Not needed for RNA-Seq, will need for BQSR in GATK. 
 
 * PL = Platform used. Illumina.
