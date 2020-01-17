@@ -1,70 +1,112 @@
 # Strategy
-1. Perform reference guided transcript assembly on each individual sample.
-2. Merge transcript predictions from all samples into a single model of the transcriptome. 
-3. Annotate this predicted transcriptome with known transcriptome information.
-4. Estimate abundance for each of the transcripts in this final transcriptome model in each sample. 
-
-In the final result we have abundance for all the same transcripts across all samples. This includes a combination of predicted and known transcripts. In our output files these appear as transcripts with names like MSTRG.204.5 ('MSTRG' is StringTie nomenclature for predicted transcripts) and ENST00000421865 (ENSEMBL transcript ID).
+1. Perform reference guided transcript assembly on each individual sample read alignments.
+2. Merge transcript predictions from all samples to generate a non-redundant set of transcripts observed in all the RNA-Seq samples.
+3. Check the sensitivity/specificity of assembled transcripts vs. the reference.
+4. Estimate abundance and generate read coverage tables for Ballgown.
 
 ***
-**N.B: StringTie has a 'De Novo' transcript assembly option, where -G is not used. This is not necessary for the human genome which is well annotated. In my experience I have used it once (for OsHV-1 transcriptome assembly), when the organisms genome was poorly annotated. Do not confuse 'predicted transcripts' in the following steps with 'de novo assembly'. We are telling StringTie to take chr22.gtf into consideration when assembling transcripts ```-G``` but also allowing for the assembly of predicted transcripts by removing the ```-e``` option, which tells StringTie to strictly adhere to chr22.gtf.**
+**N.B: StringTie has a 'De Novo' transcript assembly option, where -G is not used. This is not necessary for the human genome which is well annotated. In my experience I have used it once (for OsHV-1 transcriptome assembly), when the organisms genome was poorly annotated. Do not confuse 'predicted transcripts' in the following steps with 'de novo assembly'. We are telling StringTie to take chr22.gtf into consideration when assembling transcripts ```-G``` but also allowing for the assembly of novel transcripts by removing the ```-e``` option, which tells StringTie to strictly adhere to chr22.gtf.**
 ***
 
 # 1. Transcript Assembly
 Using mapped reads from the output of Hisat2 and samtools, we will use StringTie to assemble these reads. For this step, we will be using the 'Reference Guided' approach with chr22.gtf generated in [Reference & Annotation](https://github.com/BarryDigby/RNA_Seq_Tutorial/wiki/Reference,-Annotation-Files) to aid the assembly of transcripts. 
 
-```bash 
-#!/bin/bash
+```nextflow
+process Assemble_Transcripts{
+	publishDir "Assembly/", mode:'copy'
 
-stringtie="/home/barry/Desktop/RNA-Seq-tutorial/bin/stringtie-2.0.5.Linux_x86_64/stringtie"
+	input:
+	set key,bam,gtf from hisat_bams2.combine(gtf2)
 
-for f in *.bam*; do
+	output:
+	file("${key}.gtf") into stringtie_transcripts
 
-        base=$(basename $f .bam)
-
-        $stringtie $f -l "${base}" -p 4 -G ../Annot/chr22.gtf -o ../Assembly/"${base}".gtf
-
-done
+	script:
+	"""
+	stringtie \
+	${bam} \
+	-G ${gtf} \
+	-l ${key} \
+	-o ${key}.gtf \
+	-p ${task.cpus} \
+	"""
+}
 ```
 
 # 2. Create a model Transcriptome
-In Step 1, Stringtie assigned arbitrary MSTRG transcript IDs to each predicted transcript assembled from the reads. One complication with this method is that in each library a different set of transcripts is likely to be predicted for each library. There may be a lot of similarities but the number of transcripts and their exact structure will differ in the output files for each library. Before you can compare across libraries you therefore need to determine which transcripts correspond to each other across the libraries. 
+In Step 1, Stringtie assigned arbitrary MSTRG transcript IDs to each predicted transcript assembled from the reads. One complication with this method is that in each library a different set of transcripts is likely to be predicted for each library. There may be a lot of similarities but the number of transcripts and their exact structure will differ in the output files for each library. Before you can compare across libraries you need to determine which transcripts correspond to each other across the libraries. 
 
-```bash
-ls -1 *rep* > file_list.txt
+```nextflow
+process Merge_Transcripts{
+	publishDir "Assembly/", mode:'copy'
+
+	input:
+	file(gtf) from gtf3
+	file(stringtie_gtf) from stringtie_transcripts
+	
+	output:
+	file "merged_transcriptome.gtf" into merged_ch
+	file "gtf_list.txt"
+
+	script:
+	"""
+	echo -e \"${stringtie_gtf.join("\\n")}\" >> gtf_list.txt ;
+	stringtie --merge \
+	-p 4 \
+	-G ${gtf} \
+	-o merged_transcriptome.gtf \
+	gtf_list.txt
+	"""
+}
 ```
 
-```bash 
-#!/bin/bash
+# 3. Assess merged transcriptome
+Compare the StringTie transcripts to known transcripts using gffcompare. It outputs a statistics file we can inspect to determine the quality of the assembled transcripts vs. the reference. 
 
-stringtie="/home/barry/Desktop/RNA-Seq-tutorial/bin/stringtie-2.0.5.Linux_x86_64/stringtie"
+```nextflow
+process Assess_Model_Transcriptome{
+        publishDir "gffcompare/", mode:'copy'
 
-$stringtie --merge -p 8 -G ../Annot/chr22.gtf -o transcripts_merged.gtf file_list.txt
-```
+        input:
+        file(gtf) from gtf4
+        file(merged_trans) from merged1
 
-***
-**Inspect transcripts_merged.gtf and chr22.gtf in IGV and observe splice isoforms**
-***
+        output:
+        file "*stringtie_merged.*" into output_ch
 
-# 3. Annotate predicted transcriptome 
-
-```bash
-../bin/gffcompare-0.11.5.Linux_x86_64/gffcompare -r ../Annot/chr22.gtf -o ../gffcomp/gffcmp transcripts_merged.gtf 
+        script:
+        """
+        gffcompare \
+        -r ${gtf} \
+        -o stringtie_merged \
+        ${merged_trans}
+	"""
+}
 ```
 * ```-r``` : Each sample is matched against this file, and sample isoforms are tagged as overlapping, matching, or novel where appropriate.
 
 # 4. Estimate Transcript Abundance
-```bash
-#!/bin/bash
+For each RNA-Seq sample, run StringTie using the ```-B/-b``` and ```-e``` options in order to estimate transcript abundances and generate read coverage tables for Ballgown. The ```-e``` option is not required but recommended for this run in order to produce more accurate abundance estimations of the input transcripts. Each StringTie run in this step will take as input the sorted read alignments (BAM file) obtained from Hisat2 for the corresponding sample and the -G option with the merged transcripts (GTF file) generated by ```stringtie --merge```. 
 
-stringtie="/home/barry/Desktop/RNA-Seq-tutorial/bin/stringtie-2.0.5.Linux_x86_64/stringtie"
+```nextflow
+process Estimate_Abundance{
+        publishDir "Ballgown/", mode:'copy'
 
-for f in *.bam*; do
+        input:
+        set key,bam,merged from hisat_bams3.combine(merged2)
 
-        base=$(basename $f .bam)
-        mkdir -p ../ballgown/"${base}"
+        output:
+        file("${key}") into ballgown_data
 
-        $stringtie -e -B -G ../gffcomp/gffcmp.annotated.gtf -A "${base}".out -o ../ballgown/"${base}"/"${base}".gtf -p 8 $f
-
-done
+        script:
+        """
+        stringtie \
+        -p ${task.cpus} \
+        -G ${merged} \
+        -o ${key}/${key}.gtf \
+        ${bam} \
+        -e
+        -B
+        """
+}
 ```
