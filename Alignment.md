@@ -44,6 +44,27 @@ process Hisat2_Alignment {
 	--summary-file ${key}.summary.txt | samtools view -Sbh - > ${key}.bam
 	"""
 }
+
+process Sort_Index_Bams {
+	publishDir "BAMS/", mode:'copy'
+
+	input:
+	set val(key), file(bam) from hisat_bams
+
+	output:
+	set val(key), file("${key}.bam") into hisat_bams1
+	file "${key}.bam.bai" into indexed
+
+	script:
+	def avail_mem = task.memory == null ? '' : "-m ${task.memory.toBytes() / task.cpus}"
+	"""
+	samtools sort \\
+	$bam \\
+	-@ ${task.cpus} $avail_mem \\
+	-o ${key}.bam
+	samtools index ${key}.bam
+	"""
+}
 ```
 
 Hisat2 requires you to provide 'Read Group' information for each sample. It is good practice to learn how to identify patterns in the fastq sample names, and exploit them using regex (like in the code above) to save yourself the trouble of manually entering these fields. The concept of Read Group identifiers will come up again in Variant calling using GATK, so it is best to get comfortable with it now.
