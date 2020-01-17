@@ -1,4 +1,6 @@
-#Merging BAMs
+**not necessary for tutorial**
+
+# Merging BAMs
 Before proceeding with visualisation in IGV, merge each sample in tumor and normal together. IGV offers the ability to color reads according to the read group ID/Sample/Library, allowing us to identify individual samples in IGV. 
 
 ```bash 
