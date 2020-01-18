@@ -42,7 +42,7 @@ process Merge_Transcripts{
 
 	input:
 	file(gtf) from gtf3
-	file(stringtie_gtf) from stringtie_transcripts
+	file(stringtie_gtf) from stringtie_transcripts.collect()
 	
 	output:
 	file "merged_transcriptome.gtf" into merged_ch
